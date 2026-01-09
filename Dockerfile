@@ -1,14 +1,17 @@
-FROM node:14
-# Create app directory
-WORKDIR /usr/src/app
-# Install app dependencies
-# A wildcard is used to ensure both package.json AND package-lock.json are copied
-# where available (npm@5+)
+FROM node:18-alpine
+
+WORKDIR /app
+
+# Pehle sirf package files copy karo
 COPY package*.json ./
-RUN npm install
-# If you are building your code for production
-# RUN npm ci --only=production
-# Bundle app source
+
+# Dependencies install karo
+RUN npm install --production
+
+# Ab baqi code copy karo
 COPY . .
-EXPOSE 8080
-CMD [ "node", "server.js" ]
+
+EXPOSE 3000
+
+CMD ["npm", "start"]
+
